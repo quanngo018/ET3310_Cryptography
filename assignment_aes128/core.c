@@ -92,3 +92,59 @@ void inv_mix_columns(uint8_t state[4][4]) {
         state[3][col] = gmul(s0, 0x0b) ^ gmul(s1, 0x0d) ^ gmul(s2, 0x09) ^ gmul(s3, 0x0e);
     }
 }
+
+static void bytes_to_state(const uint8_t in[16], uint8_t state[4][4]) {
+    for (int col = 0; col < 4; col++) {
+        for (int row = 0; row < 4; row++) {
+            state[row][col] = in[4 * col + row];
+        }
+    }
+}
+
+static void state_to_bytes(const uint8_t state[4][4], uint8_t out[16]) {
+    for (int col = 0; col < 4; col++) {
+        for (int row = 0; row < 4; row++) {
+            out[4 * col + row] = state[row][col];
+        }
+    }
+}
+
+void aes128_encrypt(const uint8_t plaintext[16], const uint8_t round_keys[11][4][4], uint8_t ciphertext[16]) {
+    uint8_t state[4][4];
+    bytes_to_state(plaintext, state);
+
+    add_round_key(state, round_keys[0]);
+
+    for (int r = 1; r <= 9; r++) {
+        sub_bytes(state);
+        shift_rows(state);
+        mix_columns(state);
+        add_round_key(state, round_keys[r]);
+    }
+
+    sub_bytes(state);
+    shift_rows(state);
+    add_round_key(state, round_keys[10]);
+
+    state_to_bytes(state, ciphertext);
+}
+
+void aes128_decrypt(const uint8_t ciphertext[16], const uint8_t round_keys[11][4][4], uint8_t plaintext[16]) {
+    uint8_t state[4][4];
+    bytes_to_state(ciphertext, state);
+
+    add_round_key(state, round_keys[10]);
+
+    for (int r = 9; r >= 1; r--) {
+        inv_shift_rows(state);
+        inv_sub_bytes(state);
+        add_round_key(state, round_keys[r]);
+        inv_mix_columns(state);
+    }
+
+    inv_shift_rows(state);
+    inv_sub_bytes(state);
+    add_round_key(state, round_keys[0]);
+
+    state_to_bytes(state, plaintext);
+}

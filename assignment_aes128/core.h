@@ -11,4 +11,7 @@ void inv_shift_rows(uint8_t state[4][4]);
 void mix_columns(uint8_t state[4][4]);
 void inv_mix_columns(uint8_t state[4][4]);
 
+void aes128_encrypt(const uint8_t plaintext[16], const uint8_t round_keys[11][4][4], uint8_t ciphertext[16]);
+void aes128_decrypt(const uint8_t ciphertext[16], const uint8_t round_keys[11][4][4], uint8_t plaintext[16]);
+
 #endif
