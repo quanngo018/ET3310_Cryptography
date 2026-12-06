@@ -7,3 +7,11 @@ void split_key(const uint8_t key[16], uint8_t round_key0[4][4]) {
         }
     }
 }
+
+void rot_word(uint8_t word[4]) {
+    uint8_t temp = word[0];
+    for (int i = 0; i < 3; i++) {
+        word[i] = word[i + 1];
+    }
+    word[3] = temp;
+}
