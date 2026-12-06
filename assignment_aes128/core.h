@@ -9,5 +9,6 @@ void inv_sub_bytes(uint8_t state[4][4]);
 void shift_rows(uint8_t state[4][4]);
 void inv_shift_rows(uint8_t state[4][4]);
 void mix_columns(uint8_t state[4][4]);
+void inv_mix_columns(uint8_t state[4][4]);
 
 #endif

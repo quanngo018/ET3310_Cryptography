@@ -78,3 +78,17 @@ void mix_columns(uint8_t state[4][4]) {
         state[3][col] = gmul(s0, 3) ^ s1 ^ s2 ^ gmul(s3, 2);
     }
 }
+
+void inv_mix_columns(uint8_t state[4][4]) {
+    for (int col = 0; col < 4; col++) {
+        uint8_t s0 = state[0][col];
+        uint8_t s1 = state[1][col];
+        uint8_t s2 = state[2][col];
+        uint8_t s3 = state[3][col];
+
+        state[0][col] = gmul(s0, 0x0e) ^ gmul(s1, 0x0b) ^ gmul(s2, 0x0d) ^ gmul(s3, 0x09);
+        state[1][col] = gmul(s0, 0x09) ^ gmul(s1, 0x0e) ^ gmul(s2, 0x0b) ^ gmul(s3, 0x0d);
+        state[2][col] = gmul(s0, 0x0d) ^ gmul(s1, 0x09) ^ gmul(s2, 0x0e) ^ gmul(s3, 0x0b);
+        state[3][col] = gmul(s0, 0x0b) ^ gmul(s1, 0x0d) ^ gmul(s2, 0x09) ^ gmul(s3, 0x0e);
+    }
+}
