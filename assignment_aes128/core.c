@@ -53,6 +53,18 @@ void shift_rows(uint8_t state[4][4]) {
     }
 }
 
+void inv_shift_rows(uint8_t state[4][4]) {
+    for (int row = 1; row < 4; row++) {
+        uint8_t temp[4];
+        for (int col = 0; col < 4; col++) {
+            temp[col] = state[row][(col - row + 4) % 4];
+        }
+        for (int col = 0; col < 4; col++) {
+            state[row][col] = temp[col];
+        }
+    }
+}
+
 void mix_columns(uint8_t state[4][4]) {
     for (int col = 0; col < 4; col++) {
         uint8_t s0 = state[0][col];
